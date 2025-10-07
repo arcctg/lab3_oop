@@ -5,27 +5,77 @@
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.layout.BorderPane?>
-
 <?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.control.Button?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="org.arcctg.lab3_oop.ShapeObjectsEditor">
   <top>
-    <MenuBar>
-      <Menu text="Файл">
-        <MenuItem onAction="#handleClear" text="Очистити"/>
-        <SeparatorMenuItem/>
-        <MenuItem onAction="#handleExit" text="Вихід"/>
-      </Menu>
-      <Menu text="Об'єкти">
-        <MenuItem onAction="#startPointEditor" text="Точка"/>
-        <MenuItem onAction="#startLineEditor" text="Лінія"/>
-        <MenuItem onAction="#startRectEditor" text="Прямокутник"/>
-        <MenuItem onAction="#startEllipseEditor" text="Еліпс"/>
-      </Menu>
-      <Menu text="Довідка">
-        <MenuItem onAction="#handleAbout" text="Про програму"/>
-      </Menu>
-    </MenuBar>
+    <VBox>
+      <MenuBar>
+        <Menu text="Файл">
+          <MenuItem onAction="#handleClear" text="Очистити"/>
+          <SeparatorMenuItem/>
+          <MenuItem onAction="#handleExit" text="Вихід"/>
+        </Menu>
+        <Menu text="Об'єкти">
+          <MenuItem onAction="#startPointEditor" text="Точка"/>
+          <MenuItem onAction="#startLineEditor" text="Лінія"/>
+          <MenuItem onAction="#startRectEditor" text="Прямокутник"/>
+          <MenuItem onAction="#startEllipseEditor" text="Еліпс"/>
+        </Menu>
+        <Menu text="Довідка">
+          <MenuItem onAction="#handleAbout" text="Про програму"/>
+        </Menu>
+      </MenuBar>
+      <ToolBar>
+        <Button fx:id="pointButton" onAction="#startPointEditor">
+          <graphic>
+            <StackPane prefWidth="16" prefHeight="16">
+              <FontIcon iconLiteral="fas-circle" iconSize="6"/>
+            </StackPane>
+          </graphic>
+          <tooltip>
+            <Tooltip text="Створити точку"/>
+          </tooltip>
+        </Button>
+        <Button fx:id="lineButton" onAction="#startLineEditor">
+          <graphic>
+            <StackPane prefWidth="16" prefHeight="16">
+              <FontIcon iconLiteral="fas-minus" iconSize="14"/>
+            </StackPane>
+          </graphic>
+          <tooltip>
+            <Tooltip text="Створити лінію"/>
+          </tooltip>
+        </Button>
+        <Button fx:id="rectButton" onAction="#startRectEditor">
+          <graphic>
+            <StackPane prefWidth="16" prefHeight="16">
+              <FontIcon iconLiteral="far-square" iconSize="14"/>
+            </StackPane>
+          </graphic>
+          <tooltip>
+            <Tooltip text="Створити прямокутник"/>
+          </tooltip>
+        </Button>
+        <Button fx:id="ellipseButton" onAction="#startEllipseEditor">
+          <graphic>
+            <StackPane prefWidth="16" prefHeight="16">
+              <FontIcon iconLiteral="far-circle" iconSize="14"/>
+            </StackPane>
+          </graphic>
+          <tooltip>
+            <Tooltip text="Створити еліпс"/>
+          </tooltip>
+        </Button>
+      </ToolBar>
+    </VBox>
   </top>
   <center>
     <Canvas fx:id="canvas" height="700.0" width="900.0"/>
