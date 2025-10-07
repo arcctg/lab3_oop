@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.RadioMenuItem?>
 <?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.control.Tooltip?>
-<?import javafx.scene.control.Button?>
-<?import org.kordamp.ikonli.javafx.FontIcon?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.StackPane?>
 
 <BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
   fx:controller="org.arcctg.lab3_oop.ShapeObjectsEditor">
@@ -24,10 +24,17 @@
           <MenuItem onAction="#handleExit" text="Вихід"/>
         </Menu>
         <Menu text="Об'єкти">
-          <MenuItem onAction="#startPointEditor" text="Точка"/>
-          <MenuItem onAction="#startLineEditor" text="Лінія"/>
-          <MenuItem onAction="#startRectEditor" text="Прямокутник"/>
-          <MenuItem onAction="#startEllipseEditor" text="Еліпс"/>
+          <fx:define>
+            <ToggleGroup fx:id="ObjectsGroup"/>
+          </fx:define>
+          <RadioMenuItem fx:id="pointMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startPointEditor" text="Крапка"/>
+          <RadioMenuItem fx:id="lineMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startLineEditor" text="Лінія"/>
+          <RadioMenuItem fx:id="rectMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startRectEditor" text="Прямокутник"/>
+          <RadioMenuItem fx:id="ellipseMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startEllipseEditor" text="Еліпс"/>
         </Menu>
         <Menu text="Довідка">
           <MenuItem onAction="#handleAbout" text="Про програму"/>
@@ -35,43 +42,23 @@
       </MenuBar>
       <ToolBar>
         <Button fx:id="pointButton" onAction="#startPointEditor">
-          <graphic>
-            <StackPane prefWidth="16" prefHeight="16">
-              <FontIcon iconLiteral="fas-circle" iconSize="6"/>
-            </StackPane>
-          </graphic>
           <tooltip>
-            <Tooltip text="Створити точку"/>
+            <Tooltip text="Крапка"/>
           </tooltip>
         </Button>
         <Button fx:id="lineButton" onAction="#startLineEditor">
-          <graphic>
-            <StackPane prefWidth="16" prefHeight="16">
-              <FontIcon iconLiteral="fas-minus" iconSize="14"/>
-            </StackPane>
-          </graphic>
           <tooltip>
-            <Tooltip text="Створити лінію"/>
+            <Tooltip text="Лінія"/>
           </tooltip>
         </Button>
         <Button fx:id="rectButton" onAction="#startRectEditor">
-          <graphic>
-            <StackPane prefWidth="16" prefHeight="16">
-              <FontIcon iconLiteral="far-square" iconSize="14"/>
-            </StackPane>
-          </graphic>
           <tooltip>
-            <Tooltip text="Створити прямокутник"/>
+            <Tooltip text="Прямокутник"/>
           </tooltip>
         </Button>
         <Button fx:id="ellipseButton" onAction="#startEllipseEditor">
-          <graphic>
-            <StackPane prefWidth="16" prefHeight="16">
-              <FontIcon iconLiteral="far-circle" iconSize="14"/>
-            </StackPane>
-          </graphic>
           <tooltip>
-            <Tooltip text="Створити еліпс"/>
+            <Tooltip text="Еліпс"/>
           </tooltip>
         </Button>
       </ToolBar>

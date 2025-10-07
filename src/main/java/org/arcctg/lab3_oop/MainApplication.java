@@ -13,9 +13,6 @@ public class MainApplication extends Application {
         FXMLLoader fxmlLoader = new FXMLLoader(MainApplication.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 900, 700);
 
-        ShapeObjectsEditor controller = fxmlLoader.getController();
-        controller.setStage(stage);
-
         stage.setTitle("Графічний редактор");
         stage.setResizable(false);
         stage.setScene(scene);

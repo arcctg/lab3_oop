@@ -1,37 +1,44 @@
 package org.arcctg.lab3_oop;
 
 import java.net.URL;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
-import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.RadioMenuItem;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
-import lombok.Setter;
-import org.arcctg.lab3_oop.editors.EllipseEditor;
-import org.arcctg.lab3_oop.editors.LineEditor;
-import org.arcctg.lab3_oop.editors.PointEditor;
-import org.arcctg.lab3_oop.editors.RectEditor;
-import org.arcctg.lab3_oop.editors.ShapeEditor;
+import org.arcctg.lab3_oop.editors.*;
+import org.arcctg.lab3_oop.icons.*;
 import org.arcctg.lab3_oop.shapes.Shape;
 
 public class ShapeObjectsEditor implements Initializable {
-    private static final int ARRAY_SIZE = 117;
+    private static final int ARRAY_SIZE = 118;
 
-    @FXML private Canvas canvas;
-    @FXML private Button pointButton;
-    @FXML private Button lineButton;
-    @FXML private Button rectButton;
-    @FXML private Button ellipseButton;
+    @FXML
+    private Canvas canvas;
+    @FXML
+    private Button pointButton;
+    @FXML
+    private Button lineButton;
+    @FXML
+    private Button rectButton;
+    @FXML
+    private Button ellipseButton;
+    @FXML
+    private RadioMenuItem pointMenuItem;
+    @FXML
+    private RadioMenuItem lineMenuItem;
+    @FXML
+    private RadioMenuItem rectMenuItem;
+    @FXML
+    private RadioMenuItem ellipseMenuItem;
 
-    @Setter
-    private Stage stage;
-    private final Shape[] shapes = new Shape[ARRAY_SIZE];
+    private final List<Shape> shapes = new ArrayList<>(ARRAY_SIZE);
     private Button[] buttons;
     private ShapeEditor currentEditor;
     private GraphicsContext gc;
@@ -42,34 +49,35 @@ public class ShapeObjectsEditor implements Initializable {
         gc = canvas.getGraphicsContext2D();
         initializeButtons();
         clearButtonSelection();
+        setupButtonIcons();
     }
 
     @FXML
     public void startPointEditor() {
         currentEditor = new PointEditor(gc, shapes);
-        updateTitle("Точка");
-        updateButtonSelection(pointButton);
+        updateToolBarSelection(pointButton);
+        selectMenuItem(pointMenuItem);
     }
-    
+
     @FXML
     public void startLineEditor() {
         currentEditor = new LineEditor(gc, shapes);
-        updateTitle("Лінія");
-        updateButtonSelection(lineButton);
+        updateToolBarSelection(lineButton);
+        selectMenuItem(lineMenuItem);
     }
-    
+
     @FXML
     public void startRectEditor() {
         currentEditor = new RectEditor(gc, shapes);
-        updateTitle("Прямокутник");
-        updateButtonSelection(rectButton);
+        updateToolBarSelection(rectButton);
+        selectMenuItem(rectMenuItem);
     }
-    
+
     @FXML
     public void startEllipseEditor() {
         currentEditor = new EllipseEditor(gc, shapes);
-        updateTitle("Еліпс");
-        updateButtonSelection(ellipseButton);
+        updateToolBarSelection(ellipseButton);
+        selectMenuItem(ellipseMenuItem);
     }
 
     @FXML
@@ -91,18 +99,17 @@ public class ShapeObjectsEditor implements Initializable {
         alert.setTitle("Про програму");
         alert.setHeaderText("Графічний редактор");
         alert.setContentText(
-            """
-            Лабораторна робота №3
-            Розробка графічного редактора об'єктів
-            
-            Варіант: 17
-            Масив: статичний, 117 елементів
-            Гумовий слід: суцільна червона лінія
-            Прямокутник: від центру, сіре заповнення
-            Еліпс: по кутам, без заповнення
-            Позначка режиму: в заголовку вікна
-            Тулбар: кнопки для вибору інструментів малювання"""
-        );
+                """
+                        Лабораторна робота №3
+                        Розробка графічного редактора об'єктів
+
+                        Варіант: 18
+                        Масив: динамічний, 118 елементів
+                        Гумовий слід: пунктирна червона лінія
+                        Прямокутник: по кутам, чорний контур без заповнення
+                        Еліпс: від центру, чорний контур з сірим заповненням
+                        Позначка режиму: в меню
+                        Тулбар: кнопки для вибору інструментів малювання""");
         alert.showAndWait();
     }
 
@@ -130,44 +137,51 @@ public class ShapeObjectsEditor implements Initializable {
         }
     }
 
-    private void updateTitle(String shapeName) {
-        if (stage != null) {
-            Platform.runLater(() -> stage.setTitle("Графічний редактор - " + shapeName));
-        }
-    }
-
     private void clearAll() {
-        Arrays.fill(shapes, null);
+        shapes.clear();
     }
 
     private void initializeButtons() {
-        buttons = new Button[]{pointButton, lineButton, rectButton, ellipseButton};
+        buttons = new Button[] { pointButton, lineButton, rectButton, ellipseButton };
     }
 
-    private void updateButtonSelection(Button selectedButton) {
+    private void updateToolBarSelection(Button selectedButton) {
         clearButtonSelection();
 
         if (selectedButton != null) {
             selectedButton.setStyle(
-                "-fx-background-color: #b8edf1; " +
-                "-fx-background-radius: 8; " +
-                "-fx-border-radius: 8; " +
-                "-fx-border-color: #87dbec; "
-            );
+                    "-fx-background-color: #b8edf1; " +
+                            "-fx-background-radius: 8; " +
+                            "-fx-border-radius: 8; " +
+                            "-fx-border-color: #87dbec; ");
         }
     }
 
     private void clearButtonSelection() {
-        String defaultStyle =
-            "-fx-background-color: #fafafa; " +
-            "-fx-background-radius: 8; " +
-            "-fx-border-radius: 8; " +
-            "-fx-border-color: #c0c0c0; ";
+        String defaultStyle = "-fx-background-color: #fafafa; " +
+                "-fx-background-radius: 8; " +
+                "-fx-border-radius: 8; " +
+                "-fx-border-color: #c0c0c0; ";
 
         for (Button button : buttons) {
             if (button != null) {
                 button.setStyle(defaultStyle);
             }
         }
+    }
+
+    private void setupButtonIcons() {
+        pointButton.setGraphic(createIcon(new PointIcon()));
+        lineButton.setGraphic(createIcon(new LineIcon()));
+        rectButton.setGraphic(createIcon(new RectIcon()));
+        ellipseButton.setGraphic(createIcon(new EllipseIcon()));
+    }
+
+    private Canvas createIcon(Icon icon) {
+        return icon.createCanvas();
+    }
+
+    private void selectMenuItem(RadioMenuItem item) {
+        item.setSelected(true);
     }
 }
