@@ -4,13 +4,14 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import org.arcctg.lab3_oop.shapes.Shape;
+import java.util.List;
 
 public abstract class ShapeEditor extends Editor {
-    protected Shape[] shapes;
+    protected List<Shape> shapes;
     protected double startX, startY;
     protected GraphicsContext gc;
 
-    protected ShapeEditor(GraphicsContext gc, Shape[] shapes) {
+    protected ShapeEditor(GraphicsContext gc, List<Shape> shapes) {
         this.gc = gc;
         this.shapes = shapes;
     }
@@ -26,7 +27,6 @@ public abstract class ShapeEditor extends Editor {
         gc.clearRect(0, 0, 1000, 1000);
 
         for (Shape shape : shapes) {
-            if (shape == null) break;
             shape.show(gc);
         }
     }
@@ -36,14 +36,10 @@ public abstract class ShapeEditor extends Editor {
         onPaint();
         gc.setStroke(Color.RED);
         gc.setLineWidth(1);
+        gc.setLineDashes(5);
     }
 
     public void addShape(Shape shape) {
-        for (int i = 0; i < shapes.length; i++) {
-            if (shapes[i] == null) {
-                shapes[i] = shape;
-                break;
-            }
-        }
+        shapes.add(shape);
     }
 }

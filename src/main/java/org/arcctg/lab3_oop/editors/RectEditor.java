@@ -4,9 +4,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import org.arcctg.lab3_oop.shapes.RectShape;
 import org.arcctg.lab3_oop.shapes.Shape;
+import java.util.List;
 
 public class RectEditor extends ShapeEditor {
-    public RectEditor(GraphicsContext gc, Shape[] shapes) {
+    public RectEditor(GraphicsContext gc, List<Shape> shapes) {
         super(gc, shapes);
     }
 
@@ -22,10 +23,10 @@ public class RectEditor extends ShapeEditor {
     public void onMouseMove(MouseEvent event) {
         super.onMouseMove(event);
 
-        double width = Math.abs(event.getX() - startX) * 2;
-        double height = Math.abs(event.getY() - startY) * 2;
-        double x = startX - width / 2;
-        double y = startY - height / 2;
+        double x = Math.min(startX, event.getX());
+        double y = Math.min(startY, event.getY());
+        double width = Math.abs(event.getX() - startX);
+        double height = Math.abs(event.getY() - startY);
 
         gc.strokeRect(x, y, width, height);
     }

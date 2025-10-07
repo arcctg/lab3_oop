@@ -4,10 +4,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import org.arcctg.lab3_oop.shapes.LineShape;
 import org.arcctg.lab3_oop.shapes.Shape;
+import java.util.List;
 
 public class LineEditor extends ShapeEditor {
 
-    public LineEditor(GraphicsContext gc, Shape[] shapes) {
+    public LineEditor(GraphicsContext gc, List<Shape> shapes) {
         super(gc, shapes);
     }
 

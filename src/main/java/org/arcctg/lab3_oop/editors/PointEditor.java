@@ -4,9 +4,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import org.arcctg.lab3_oop.shapes.PointShape;
 import org.arcctg.lab3_oop.shapes.Shape;
+import java.util.List;
 
 public class PointEditor extends ShapeEditor {
-    public PointEditor(GraphicsContext gc, Shape[] shapes) {
+    public PointEditor(GraphicsContext gc, List<Shape> shapes) {
         super(gc, shapes);
     }
 

@@ -4,10 +4,11 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import org.arcctg.lab3_oop.shapes.EllipseShape;
 import org.arcctg.lab3_oop.shapes.Shape;
+import java.util.List;
 
 public class EllipseEditor extends ShapeEditor {
 
-    public EllipseEditor(GraphicsContext gc, Shape[] shapes) {
+    public EllipseEditor(GraphicsContext gc, List<Shape> shapes) {
         super(gc, shapes);
     }
 
@@ -23,10 +24,12 @@ public class EllipseEditor extends ShapeEditor {
     public void onMouseMove(MouseEvent event) {
         super.onMouseMove(event);
 
-        double x = Math.min(startX, event.getX());
-        double y = Math.min(startY, event.getY());
-        double width = Math.abs(event.getX() - startX);
-        double height = Math.abs(event.getY() - startY);
+        double radiusX = Math.abs(event.getX() - startX);
+        double radiusY = Math.abs(event.getY() - startY);
+        double x = startX - radiusX;
+        double y = startY - radiusY;
+        double width = radiusX * 2;
+        double height = radiusY * 2;
 
         gc.strokeOval(x, y, width, height);
     }
