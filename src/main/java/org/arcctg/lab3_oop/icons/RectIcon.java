@@ -1,9 +1,9 @@
 package org.arcctg.lab3_oop.icons;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 
 public class RectIcon extends Icon {
+
     public RectIcon() {
         super(16, 16);
     }

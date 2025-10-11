@@ -3,6 +3,7 @@ package org.arcctg.lab3_oop.editors;
 import javafx.scene.input.MouseEvent;
 
 public abstract class Editor {
+
     public abstract void onLBDown(MouseEvent event);
 
     public abstract void onLBUp(MouseEvent event);

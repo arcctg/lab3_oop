@@ -4,6 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class PointShape extends Shape {
+
     @Override
     public void show(GraphicsContext gc) {
         gc.setFill(Color.BLACK);

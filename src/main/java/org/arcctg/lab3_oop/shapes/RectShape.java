@@ -4,6 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class RectShape extends Shape {
+
     @Override
     public void show(GraphicsContext gc) {
         gc.setLineDashes(0);

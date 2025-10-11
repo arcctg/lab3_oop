@@ -4,6 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class LineIcon extends Icon {
+
     public LineIcon() {
         super(16, 16);
     }

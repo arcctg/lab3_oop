@@ -3,6 +3,7 @@ package org.arcctg.lab3_oop.icons;
 import javafx.scene.canvas.GraphicsContext;
 
 public class PointIcon extends Icon {
+
     public PointIcon() {
         super(16, 16);
     }

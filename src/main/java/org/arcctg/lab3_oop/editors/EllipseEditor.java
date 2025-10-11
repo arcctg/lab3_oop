@@ -1,10 +1,10 @@
 package org.arcctg.lab3_oop.editors;
 
+import java.util.List;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import org.arcctg.lab3_oop.shapes.EllipseShape;
 import org.arcctg.lab3_oop.shapes.Shape;
-import java.util.List;
 
 public class EllipseEditor extends ShapeEditor {
 

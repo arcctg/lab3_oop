@@ -4,6 +4,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class EllipseShape extends Shape {
+
     @Override
     public void show(GraphicsContext gc) {
         double radiusX = Math.abs(xs2 - xs1);

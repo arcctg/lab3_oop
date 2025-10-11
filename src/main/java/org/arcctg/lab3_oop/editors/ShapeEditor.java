@@ -1,12 +1,13 @@
 package org.arcctg.lab3_oop.editors;
 
+import java.util.List;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import org.arcctg.lab3_oop.shapes.Shape;
-import java.util.List;
 
 public abstract class ShapeEditor extends Editor {
+
     protected List<Shape> shapes;
     protected double startX, startY;
     protected GraphicsContext gc;

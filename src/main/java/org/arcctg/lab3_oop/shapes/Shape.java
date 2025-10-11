@@ -3,6 +3,7 @@ package org.arcctg.lab3_oop.shapes;
 import javafx.scene.canvas.GraphicsContext;
 
 public abstract class Shape {
+
     protected double xs1, ys1, xs2, ys2;
 
     public void set(double x1, double y1, double x2, double y2) {

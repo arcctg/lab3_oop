@@ -12,51 +12,53 @@
 <?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-
-<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/11.0.1"
   fx:controller="org.arcctg.lab3_oop.ShapeObjectsEditor">
+  <center>
+    <Canvas height="700.0" width="900.0" fx:id="canvas"/>
+  </center>
   <top>
     <VBox>
       <MenuBar>
         <Menu text="Файл">
           <MenuItem onAction="#handleClear" text="Очистити"/>
-          <SeparatorMenuItem/>
           <MenuItem onAction="#handleExit" text="Вихід"/>
+          <SeparatorMenuItem/>
         </Menu>
         <Menu text="Об'єкти">
+          <RadioMenuItem onAction="#startPointEditor" text="Крапка"
+            toggleGroup="$ObjectsGroup" fx:id="pointMenuItem"/>
+          <RadioMenuItem onAction="#startLineEditor" text="Лінія"
+            toggleGroup="$ObjectsGroup" fx:id="lineMenuItem"/>
+          <RadioMenuItem onAction="#startRectEditor" text="Прямокутник"
+            toggleGroup="$ObjectsGroup" fx:id="rectMenuItem"/>
+          <RadioMenuItem onAction="#startEllipseEditor" text="Еліпс"
+            toggleGroup="$ObjectsGroup" fx:id="ellipseMenuItem"/>
           <fx:define>
             <ToggleGroup fx:id="ObjectsGroup"/>
           </fx:define>
-          <RadioMenuItem fx:id="pointMenuItem" toggleGroup="$ObjectsGroup"
-            onAction="#startPointEditor" text="Крапка"/>
-          <RadioMenuItem fx:id="lineMenuItem" toggleGroup="$ObjectsGroup"
-            onAction="#startLineEditor" text="Лінія"/>
-          <RadioMenuItem fx:id="rectMenuItem" toggleGroup="$ObjectsGroup"
-            onAction="#startRectEditor" text="Прямокутник"/>
-          <RadioMenuItem fx:id="ellipseMenuItem" toggleGroup="$ObjectsGroup"
-            onAction="#startEllipseEditor" text="Еліпс"/>
         </Menu>
         <Menu text="Довідка">
           <MenuItem onAction="#handleAbout" text="Про програму"/>
         </Menu>
       </MenuBar>
       <ToolBar>
-        <Button fx:id="pointButton" onAction="#startPointEditor">
+        <Button onAction="#startPointEditor" fx:id="pointButton">
           <tooltip>
             <Tooltip text="Крапка"/>
           </tooltip>
         </Button>
-        <Button fx:id="lineButton" onAction="#startLineEditor">
+        <Button onAction="#startLineEditor" fx:id="lineButton">
           <tooltip>
             <Tooltip text="Лінія"/>
           </tooltip>
         </Button>
-        <Button fx:id="rectButton" onAction="#startRectEditor">
+        <Button onAction="#startRectEditor" fx:id="rectButton">
           <tooltip>
             <Tooltip text="Прямокутник"/>
           </tooltip>
         </Button>
-        <Button fx:id="ellipseButton" onAction="#startEllipseEditor">
+        <Button onAction="#startEllipseEditor" fx:id="ellipseButton">
           <tooltip>
             <Tooltip text="Еліпс"/>
           </tooltip>
@@ -64,7 +66,4 @@
       </ToolBar>
     </VBox>
   </top>
-  <center>
-    <Canvas fx:id="canvas" height="700.0" width="900.0"/>
-  </center>
 </BorderPane>

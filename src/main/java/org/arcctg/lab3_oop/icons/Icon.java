@@ -7,6 +7,7 @@ import lombok.Getter;
 
 @Getter
 public abstract class Icon {
+
     protected final int width;
     protected final int height;
 
