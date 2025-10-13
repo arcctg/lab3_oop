@@ -26,17 +26,17 @@
           <SeparatorMenuItem/>
         </Menu>
         <Menu text="Об'єкти">
-          <RadioMenuItem onAction="#startPointEditor" text="Крапка"
-            toggleGroup="$ObjectsGroup" fx:id="pointMenuItem"/>
-          <RadioMenuItem onAction="#startLineEditor" text="Лінія"
-            toggleGroup="$ObjectsGroup" fx:id="lineMenuItem"/>
-          <RadioMenuItem onAction="#startRectEditor" text="Прямокутник"
-            toggleGroup="$ObjectsGroup" fx:id="rectMenuItem"/>
-          <RadioMenuItem onAction="#startEllipseEditor" text="Еліпс"
-            toggleGroup="$ObjectsGroup" fx:id="ellipseMenuItem"/>
           <fx:define>
             <ToggleGroup fx:id="ObjectsGroup"/>
           </fx:define>
+          <RadioMenuItem fx:id="pointMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startPointEditor" text="Крапка"/>
+          <RadioMenuItem fx:id="lineMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startLineEditor" text="Лінія"/>
+          <RadioMenuItem fx:id="rectMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startRectEditor" text="Прямокутник"/>
+          <RadioMenuItem fx:id="ellipseMenuItem" toggleGroup="$ObjectsGroup"
+            onAction="#startEllipseEditor" text="Еліпс"/>
         </Menu>
         <Menu text="Довідка">
           <MenuItem onAction="#handleAbout" text="Про програму"/>
